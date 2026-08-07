@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Reference entitlements.
+
+  Note on sandboxing: a storage cleaner needs to read and remove files across
+  the user's home folder, which the App Sandbox cannot express with static
+  entitlements alone. Two viable distribution models:
+
+    1. Direct / notarised distribution (recommended for full functionality):
+       ship WITHOUT the sandbox and request "Full Disk Access", which the user
+       grants in System Settings › Privacy & Security. This mirrors how
+       DaisyDisk and OmniDiskSweeper operate.
+
+    2. Mac App Store: enable the sandbox below and rely on user-selected
+       folders via security-scoped bookmarks (NSOpenPanel). Functionality is
+       reduced to folders the user explicitly grants.
+
+  The default here is the notarised model: sandbox disabled.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.app-sandbox</key>
+    <false/>
+    <!-- For the App Store variant, set app-sandbox to true and add:
+    <key>com.apple.security.files.user-selected.read-write</key>
+    <true/>
+    -->
+</dict>
+</plist>
